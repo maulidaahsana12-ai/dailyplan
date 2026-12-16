@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyPlan - Daftar Kegiatan</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1edff;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #0001;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7154bd;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 8px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #8065cf;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6248ad;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            background: #f3f0ff;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hapus {
+            background: #e66b78;
+        }
+
+        .hapus:hover {
+            background: #c94b5b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>DailyPlan</h1>
+        <p>Aplikasi Daftar Kegiatan Harian</p>
+
+        <div class="input-area">
+            <input type="text" id="kegiatan"
+            placeholder="Masukkan kegiatan...">
+
+            <button onclick="tambahKegiatan()">
+                Tambah
+            </button>
+        </div>
+
+        <ul id="daftarKegiatan"></ul>
+    </div>
+
+    <script>
+        function tambahKegiatan() {
+            let input = document.getElementById("kegiatan");
+            let kegiatan = input.value.trim();
+
+            if (kegiatan === "") {
+                alert("Silakan masukkan kegiatan!");
+                return;
+            }
+
+            let daftar = document.getElementById("daftarKegiatan");
+            let item = document.createElement("li");
+
+            let teks = document.createElement("span");
+            teks.textContent = kegiatan;
+
+            let tombol = document.createElement("button");
+            tombol.textContent = "Hapus";
+            tombol.className = "hapus";
+
+            tombol.onclick = function() {
+                daftar.removeChild(item);
+            };
+
+            item.appendChild(teks);
+            item.appendChild(tombol);
+            daftar.appendChild(item);
+
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
